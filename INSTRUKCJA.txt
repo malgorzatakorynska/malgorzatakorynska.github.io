@@ -1,0 +1,28 @@
+STRONA „MAŁGORZATA KORYŃSKA PEŁNIA ŻYCIA” – PLIKI DO GITHUB PAGES
+
+Co jest w paczce
+- index.html  – cała strona (teksty, wygląd, cennik, zakres działania)
+- opinie.js   – opinie klientów (tu dodajesz nowe opinie)
+- pliki .jpg i .mp4 – zdjęcia i nagrania medytacji
+
+Jak dodać nową opinię
+1. Na GitHubie otwórz plik opinie.js i kliknij ikonę ołówka (Edit).
+2. Skopiuj jeden cały blok { ... }, wklej go przed znakiem ];
+   (między blokami musi być przecinek) i zmień imię, podpis oraz treść.
+3. Kliknij „Commit changes”. Po 1–2 minutach opinia jest na stronie.
+
+Jak podłączyć formularze (opinie i kontakt)
+1. Załóż darmowe konto na formspree.io (na swój e-mail) i utwórz formularz.
+2. Skopiuj jego identyfikator – to końcówka adresu, np. https://formspree.io/f/xayzabcd → xayzabcd
+3. W pliku index.html wyszukaj (Ctrl+F) słowo:  formspree: ""
+   i wpisz identyfikator w cudzysłów:  formspree: "xayzabcd"
+4. Zapisz (Commit changes). Wiadomości i opinie będą przychodzić na Twój e-mail.
+   Opinię publikujesz dopiero wtedy, gdy sama ją dopiszesz do opinie.js.
+
+Jak zmienić tekst na stronie
+Otwórz index.html → ołówek → Ctrl+F, znajdź zdanie, popraw, „Commit changes”.
+Jeśli coś się zepsuje: zakładka „History” pliku pozwala wrócić do poprzedniej wersji.
+
+Bezpieczeństwo
+- Repozytorium jest publiczne – nie wstawiaj tam żadnych danych klientów ani haseł.
+- Włącz weryfikację dwuetapową na GitHubie (Settings → Password and authentication).

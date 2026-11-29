@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Małgorzata Koryńska · Pełnia Życia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F1E8; --paper:#FBF8F2; --ink:#2A2233; --ink-soft:#5B5262;
+    --plum:#3B2C47; --gold:#B48A3E; --gold-soft:#E7D6B2; --sage:#7D8A73;
+    --rose:#C99D92; --line:#E4DACB; --ok:#5E7D5A; --bad:#A0574B;
+    --serif:"Cormorant Garamond", Georgia, serif; --sans:"Jost", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--plum)}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.15;margin:0 0 .5em;color:var(--plum)}
+  h2{font-size:clamp(2rem,4vw,2.9rem)}
+  h3{font-size:1.55rem}
+  p{margin:0 0 1em}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:var(--sans);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:.8em;display:block}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(246,241,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 24px;max-width:1180px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--plum)}
+  .brand svg{flex:none}
+  .brand b{display:block;font-family:var(--serif);font-weight:600;font-size:1.25rem;line-height:1}
+  .brand small{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+  nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--ink-soft);font-size:.92rem;padding:8px 14px;border-radius:999px;transition:.2s}
+  nav a:hover{color:var(--plum);background:rgba(180,138,62,.08)}
+  nav a.on{color:var(--plum);background:var(--gold-soft)}
+  nav a.owner{border:1px dashed var(--gold)}
+  @media (max-width:820px){.bar{flex-direction:column;align-items:stretch;gap:10px}.brand{justify-content:center}nav{justify-content:flex-start}}
+
+  section.view{display:none;animation:fade .5s ease}
+  section.view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:90px 0 80px;background:radial-gradient(1200px 500px at 85% 0%,#EFE3CC 0,transparent 60%),var(--cream)}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+  .hero h1{font-size:clamp(2.8rem,6.4vw,5rem);font-weight:400;letter-spacing:-.01em;margin-bottom:.3em}
+  .hero h1 em{color:var(--gold);font-style:italic}
+  .hero .lead{font-size:1.18rem;color:var(--ink-soft);max-width:34em}
+  .moon{width:100%;max-width:340px;aspect-ratio:1;margin:0 auto;position:relative}
+  .moon .disc{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 38% 35%,#FFFDF7 0,#F2E6CE 45%,#DCC59A 100%);box-shadow:0 0 80px 20px rgba(231,214,178,.7),inset -18px -22px 40px rgba(180,138,62,.25)}
+  a.moon{display:block;text-decoration:none;cursor:pointer}
+  .moon .disc{animation:breathe 8s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(.94);box-shadow:0 0 50px 10px rgba(231,214,178,.55),inset -18px -22px 40px rgba(180,138,62,.25)}50%{transform:scale(1.06);box-shadow:0 0 110px 34px rgba(231,214,178,.85),inset -18px -22px 40px rgba(180,138,62,.2)}}
+  .moon-cta{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--serif);font-size:1.6rem;line-height:1.1;color:var(--plum);font-style:italic;animation:breathe-txt 8s ease-in-out infinite;pointer-events:none}
+  .moon-cta small{display:block;font-family:var(--sans);font-style:normal;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+  @keyframes breathe-txt{0%,100%{transform:scale(.97);opacity:.85}50%{transform:scale(1.04);opacity:1}}
+  a.moon:hover .disc{filter:brightness(1.04)}
+  a.moon:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:50%}
+  @media (prefers-reduced-motion:reduce){.moon .disc,.moon-cta,.moon .ring.r2{animation:none}}
+  .moon .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(180,138,62,.35)}
+  .moon .ring.r2{inset:5%;border-style:dashed;border-color:rgba(125,138,115,.35);animation:spin 80s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:820px){.hero{padding:50px 0}.hero .wrap{grid-template-columns:1fr}.moon{max-width:220px;order:-1}}
+
+  .hero-photo{position:relative;width:100%;max-width:380px;margin:0 auto;aspect-ratio:3/4}
+  .hero-photo .glow{position:absolute;inset:-6%;border-radius:220px 220px 40px 40px;background:radial-gradient(circle at 50% 30%,rgba(231,214,178,.9),rgba(231,214,178,0) 70%);animation:breathe-glow 8s ease-in-out infinite}
+  @keyframes breathe-glow{0%,100%{transform:scale(.97);opacity:.7}50%{transform:scale(1.03);opacity:1}}
+  .hero-photo img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:200px 200px 24px 24px;border:6px solid var(--paper);box-shadow:0 30px 60px -30px rgba(59,44,71,.55)}
+  @media (max-width:820px){.hero-photo{max-width:260px;order:-1;margin-bottom:24px}}
+  @media (prefers-reduced-motion:reduce){.hero-photo .glow{animation:none}}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:.95rem;font-weight:400;padding:13px 26px;border-radius:999px;border:1px solid var(--plum);background:var(--plum);color:var(--paper);cursor:pointer;text-decoration:none;transition:.2s}
+  .btn:hover{background:#2A1F33}
+  .btn.ghost{background:transparent;color:var(--plum)}
+  .btn.ghost:hover{background:rgba(59,44,71,.06)}
+  .btn.small{padding:7px 16px;font-size:.85rem}
+  .btn.ok{background:var(--ok);border-color:var(--ok)}
+  .btn.bad{background:transparent;color:var(--bad);border-color:var(--bad)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+  .band{padding:80px 0}
+  .band.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .center{text-align:center;max-width:720px;margin:0 auto 46px}
+
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .pillar{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px 24px;text-decoration:none;color:inherit;transition:.25s}
+  .pillar:hover{transform:translateY(-3px);border-color:var(--gold-soft);box-shadow:0 14px 30px -18px rgba(59,44,71,.35)}
+  .pillar .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--cream);margin-bottom:16px;color:var(--gold)}
+  .pillar h3{font-size:1.4rem}
+  .pillar p{font-size:.95rem;color:var(--ink-soft);margin:0}
+  @media (max-width:900px){.pillars{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.pillars{grid-template-columns:1fr}}
+
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .about.solo{grid-template-columns:1fr;max-width:760px;text-align:center}
+  .about.solo .actions{justify-content:center}
+  .portrait{aspect-ratio:1/1;width:100%;max-width:440px;justify-self:center;border-radius:180px 180px 22px 22px;background:linear-gradient(160deg,#E9DCC4,#CDB6A6 60%,#A99287);position:relative;overflow:hidden;display:grid;place-items:center}
+  .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .portrait.omnie{aspect-ratio:3/4;border-radius:200px 200px 22px 22px}
+  .portrait.omnie img{object-position:center 30%}
+  .portrait.tall{aspect-ratio:4/5;border-radius:200px 200px 22px 22px}
+  .portrait span{font-family:var(--serif);font-style:italic;color:rgba(255,255,255,.85);font-size:1.1rem;text-align:center;padding:20px}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:1.6rem;line-height:1.35;color:var(--plum);margin:0 0 1em;padding-left:22px;border-left:2px solid var(--gold)}
+  #v-o-mnie .about{align-items:start}
+  #v-o-mnie .portrait{margin-top:152px}
+  @media (max-width:820px){#v-o-mnie .portrait{margin-top:0}.about{grid-template-columns:1fr}.portrait{max-width:300px;margin:0 auto}}
+
+  /* Services */
+  .svc{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:44px 0;border-top:1px solid var(--line)}
+  .svc:first-of-type{border-top:0}
+  .svc-img{display:block;width:150px;height:185px;object-fit:cover;object-position:center;margin-top:14px;border-radius:18px;box-shadow:0 18px 34px -22px rgba(59,44,71,.55)}
+  .svc:not(.open){align-items:center}
+  .svc.has-img:not(.open){align-items:start}
+  .svc.has-img:not(.open) > div:last-child{padding-top:128px}
+  @media (max-width:760px){.svc.has-img:not(.open) > div:last-child{padding-top:0}}
+  .svc-more{display:none}
+  .svc.open .svc-more{display:block;animation:fade .4s ease}
+  .svc-toggle{margin-top:14px;background:none;border:1px solid var(--gold-soft);color:var(--plum);font-family:var(--sans);font-size:.9rem;padding:8px 18px;border-radius:999px;cursor:pointer}
+  .svc-toggle:hover{background:var(--gold-soft)}
+  .svc .num{font-family:var(--serif);font-size:4rem;color:var(--gold-soft);line-height:1}
+  .svc ul{margin:.4em 0 0;padding:0;list-style:none}
+  .svc li{padding:10px 0 10px 28px;position:relative;border-bottom:1px dotted var(--line)}
+  .svc li:last-child{border-bottom:0}
+  .svc li::before{content:"";position:absolute;left:4px;top:20px;width:9px;height:9px;border-radius:50%;border:1px solid var(--gold)}
+  .svc li b{font-weight:500;color:var(--plum)}
+  @media (max-width:760px){.svc{grid-template-columns:1fr;gap:10px}.svc .num{font-size:3rem}}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .step{padding:24px;border-radius:16px;background:var(--cream);border:1px solid var(--line)}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--plum);color:var(--paper);font-family:var(--serif);font-size:1.1rem;margin-bottom:12px}
+  .step h4{font-size:1.25rem;margin-bottom:.3em}
+  .step p{font-size:.93rem;color:var(--ink-soft);margin:0}
+  @media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+  /* Meditations */
+  .breath{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--plum);color:#EDE4F0;border-radius:28px;padding:48px;margin-bottom:56px;position:relative;overflow:hidden}
+  .breath h3{color:#F5EBD6;font-size:2rem}
+  .breath p{color:#CFC3D6}
+  .orbwrap{display:grid;place-items:center;height:300px}
+  .orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF8E8,#E7D6B2 55%,#B48A3E);box-shadow:0 0 60px 10px rgba(231,214,178,.35);transform:scale(1);transition:transform 4s ease-in-out;display:grid;place-items:center}
+  .orb{cursor:pointer}
+  .orb:focus-visible{outline:2px solid #E7D6B2;outline-offset:8px}
+  .orb span{font-family:var(--serif);color:var(--plum);font-size:1.15rem;font-style:italic;transform:scale(var(--inv,1));transition:transform 4s ease-in-out}
+  .breath .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .chip{border:1px solid rgba(231,214,178,.5);color:#F5EBD6;background:transparent;padding:6px 14px;border-radius:999px;cursor:pointer;font-family:var(--sans);font-size:.85rem}
+  .chip.on{background:#E7D6B2;color:var(--plum)}
+  .breath .btn{background:#E7D6B2;color:var(--plum);border-color:#E7D6B2}
+  .timer{font-family:var(--serif);font-size:1.4rem;color:#F5EBD6;margin-left:6px}
+  @media (max-width:820px){.breath{grid-template-columns:1fr;padding:30px}.orbwrap{height:240px}}
+
+  .h2-sub{display:block;font-size:.62em;font-style:italic;color:var(--gold);margin-top:.25em}
+  .video-card{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:36px;margin-bottom:40px}
+  .video-card h3{font-size:2rem}
+  .video-card p{color:var(--ink-soft)}
+  .video-card video{width:100%;border-radius:18px;background:#1c1622;aspect-ratio:9/5;box-shadow:0 20px 40px -24px rgba(59,44,71,.6)}
+  @media (max-width:820px){.video-card{grid-template-columns:1fr;padding:24px}}
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .day{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:20px;padding:30px 28px}
+  .day h3{font-size:1.4rem}
+  .day p{font-size:.96rem;color:var(--ink-soft)}
+  .day h4{font-family:var(--sans);font-size:.85rem;font-weight:500;letter-spacing:.06em;color:var(--plum);margin:18px 0 6px}
+  ul.dash{list-style:none;padding:0;margin:0 0 14px}
+  ul.dash li{position:relative;padding:3px 0 3px 20px;font-size:.95rem}
+  ul.dash li::before{content:"–";position:absolute;left:2px;color:var(--gold);font-weight:500}
+  .power{margin:16px 0 0!important;padding:14px 16px;border-radius:12px;background:var(--gold-soft);color:var(--plum)!important;font-family:var(--serif);font-style:italic;font-size:1.12rem!important;line-height:1.35}
+  .day{display:flex;flex-direction:column}.day .power{margin-top:auto!important}
+  .extra{max-width:760px;margin:34px auto 0;padding:26px 30px;border:1px dashed var(--gold);border-radius:20px;background:var(--paper)}
+  .extra h4{font-size:1.4rem;margin-bottom:.3em}
+  .extra p{color:var(--ink-soft);font-size:.96rem}
+  @media (max-width:900px){.days{grid-template-columns:1fr}}
+  .meds{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .med{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+  .med .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .tag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--cream);color:var(--ink-soft);border:1px solid var(--line)}
+  .tag.g{color:var(--gold);border-color:var(--gold-soft)}
+  .med p{color:var(--ink-soft);font-size:.97rem}
+  .med details{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+  .med summary{cursor:pointer;color:var(--plum);font-weight:400;list-style:none}
+  .med summary::-webkit-details-marker{display:none}
+  .med summary::after{content:" +";color:var(--gold)}
+  .med details[open] summary::after{content:" –"}
+  .med ol{padding-left:20px;margin:12px 0 0;color:var(--ink)}
+  .med li{margin-bottom:8px;font-size:.95rem}
+  @media (max-width:760px){.meds{grid-template-columns:1fr}#v-medytacje .card{grid-template-columns:1fr!important}}
+
+  /* Forms */
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:34px}
+  label{display:block;font-size:.85rem;color:var(--ink-soft);margin:0 0 6px;font-weight:400}
+  input,select,textarea{width:100%;font:inherit;font-weight:300;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:.2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(180,138,62,.15)}
+  textarea{min-height:130px;resize:vertical}
+  .field{margin-bottom:18px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:600px){.two{grid-template-columns:1fr}}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--ink-soft)}
+  .check input{width:auto;margin-top:5px}
+  .stars{display:flex;gap:4px}
+  .stars button{background:none;border:0;font-size:1.7rem;color:var(--line);cursor:pointer;padding:0 2px;line-height:1}
+  .stars button.on{color:var(--gold)}
+  .note{margin-top:16px;padding:14px 18px;border-radius:12px;font-size:.92rem;display:none}
+  .note.show{display:block}
+  .note.ok{background:#EAF0E6;color:#3F5A3B}
+  .note.err{background:#F5E6E2;color:#7A3F35}
+  .note.info{background:var(--cream);color:var(--ink-soft);border:1px solid var(--line)}
+
+  /* Reviews */
+  .revgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:start}
+  .reviews{display:grid;gap:18px}
+  .review{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px 28px;position:relative}
+  .review::before{content:"\201C";position:absolute;top:-6px;right:22px;font-family:var(--serif);font-size:5rem;color:var(--gold-soft);line-height:1}
+  .review .txt{white-space:pre-line;font-family:var(--serif);font-size:1.25rem;line-height:1.45;color:var(--ink);margin-bottom:12px}
+  .review .more{background:none;border:0;padding:0;margin:0 0 14px;font-family:var(--sans);font-size:.9rem;font-weight:500;color:var(--gold);cursor:pointer;letter-spacing:.04em}
+  .review .more:hover{text-decoration:underline}
+  .review .who{font-size:.88rem;color:var(--ink-soft)}
+  .review .who b{color:var(--plum);font-weight:500}
+  .review .st{color:var(--gold);letter-spacing:2px;font-size:.95rem}
+  .empty{border:1px dashed var(--line);border-radius:20px;padding:40px;text-align:center;color:var(--ink-soft);font-family:var(--serif);font-style:italic;font-size:1.2rem}
+  @media (max-width:860px){.revgrid{grid-template-columns:1fr}}
+
+  .duo-row{display:block}
+  .duo-row p{margin:0}
+  .duo{display:block;width:100%;border-radius:20px;box-shadow:0 18px 36px -24px rgba(59,44,71,.55)}
+  @media (max-width:640px){.duo-row{grid-template-columns:1fr}.duo{max-width:240px}}
+  .fb-box{margin-top:24px;padding:22px 24px;border-radius:18px;background:var(--cream);border:1px solid var(--line)}
+  .fb-box p{margin:0}
+  .cert-row{display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:center}
+  .cert-row p{margin:0}
+  .cert img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 14px 30px -20px rgba(59,44,71,.5);transition:transform .2s}
+  .cert:hover img{transform:scale(1.02)}
+  @media (max-width:700px){.cert-row{grid-template-columns:1fr}}
+  .qual-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}
+  .qual{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:20px;padding:28px}
+  .qual.wide{grid-column:1/-1}
+  .qual h3{font-size:1.5rem}
+  .qual p{color:var(--ink-soft)}
+  .qual .thesis{margin:0;font-size:.95rem}
+  @media (max-width:760px){.qual-grid{grid-template-columns:1fr}}
+  .prices{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .price{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:20px;padding:30px 24px;text-align:center;display:flex;flex-direction:column}
+  .price.featured{background:var(--plum);border-color:var(--plum)}
+  .price.featured h3,.price.featured .amount{color:#F5EBD6}
+  .price.featured p{color:#CFC3D6}
+  .price h3{font-size:1.4rem;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+  .price .amount{font-family:var(--serif);font-size:2.6rem;color:var(--plum);line-height:1.1;margin:6px 0 2px}
+  .price .amount.small{font-size:1.45rem;line-height:1.75}
+  .price .unit{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  .price p{font-size:.93rem;color:var(--ink-soft);margin:0}
+  @media (max-width:980px){.prices{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.prices{grid-template-columns:1fr}}
+  .contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+  .info-list{list-style:none;padding:0;margin:20px 0 0}
+  .info-list li{padding:14px 0;border-bottom:1px solid var(--line)}
+  .info-list small{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  @media (max-width:820px){.contact{grid-template-columns:1fr}}
+
+  /* Panel */
+  .panel-sec{margin-bottom:46px}
+  .pitem{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:12px}
+  .pitem .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.88rem;color:var(--ink-soft);margin-bottom:8px}
+  .pitem .head b{color:var(--plum);font-weight:500}
+  .pitem .body{white-space:pre-wrap;margin-bottom:12px}
+  .pitem .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{display:inline-block;min-width:22px;padding:0 7px;border-radius:999px;background:var(--gold);color:#fff;font-size:.75rem;text-align:center;margin-left:6px}
+
+  footer{background:var(--plum);color:#CFC3D6;padding:50px 0 34px;margin-top:0}
+  footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+  footer b{font-family:var(--serif);font-size:1.5rem;color:#F5EBD6;font-weight:500;display:block}
+  footer small{font-size:.8rem}
+  footer a{color:#E7D6B2}
+  .ftel{display:block;margin-top:10px;font-size:1.05rem;color:#F5EBD6}
+  .ftel a{text-decoration:none;font-weight:400}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#start" aria-label="Strona główna">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <circle cx="21" cy="21" r="20" fill="none" stroke="#B48A3E" stroke-width="1"/>
+        <circle cx="21" cy="21" r="13" fill="#E7D6B2"/>
+        <circle cx="17" cy="17" r="5" fill="#FBF8F2" opacity=".7"/>
+      </svg>
+      <span><b>Małgorzata Koryńska</b><small>Pełnia Życia</small></span>
+    </a>
+    <nav id="nav">
+      <a href="#start">Start</a>
+      <a href="#o-mnie">O mnie</a>
+      <a href="#zakres">Zakres działania</a>
+      <a href="#medytacje">Medytacje</a>
+      <a href="#cennik">Cennik</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#panel" id="panelLink" class="owner" hidden>Panel opinii<span class="badge" id="pendingBadge" hidden>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ START ============ -->
+<section class="view" id="v-start">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Terapia · Astrologia chińska · Medytacja</span>
+        <h1>Odnajdź swoją <em>pełnię</em> życia</h1>
+        <p class="lead">Towarzyszę ludziom w odkrywaniu siebie, odzyskiwaniu wewnętrznej równowagi i odnajdywaniu drogi do życia, w którym jest więcej spokoju, bezpieczeństwa i spełnienia. Łączę wiedzę psychologiczną z chińską astrologią, medytacją i pracą z Kapsułami Czasu.</p>
+        <div class="actions">
+          <a class="btn" href="#kontakt">Umów spotkanie</a>
+          <a class="btn ghost" href="#zakres">Zobacz, w czym pomagam</a>
+        </div>
+      </div>
+      <div class="hero-photo"><div class="glow"></div><img src="portret-omnie.jpg" alt="Małgorzata Koryńska"></div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Cztery ścieżki</span>
+        <h2>W czym mogę Ci pomóc</h2>
+        <p>Każdą drogę dobieram do Ciebie: do Twojej historii, tempa i tego, czego dziś potrzebujesz.</p>
+      </div>
+      <div class="pillars">
+        <a class="pillar" href="#zakres">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+          <h3>Terapia</h3><p>Trauma, trudne relacje, kryzysy w związku, lęk, depresja.</p>
+        </a>
+        <a class="pillar" href="#zakres">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/><circle cx="12" cy="7.5" r="1"/><circle cx="12" cy="16.5" r="1"/></svg></div>
+          <h3>Astrologia chińska</h3><p>Głębokie spojrzenie na Twój potencjał, talenty i wyzwania oraz praktyczne strategie, które je wspierają.</p>
+        </a>
+        <a class="pillar" href="#medytacje">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="5" r="2.2"/><path d="M4 19c2.5-1 5-1.5 8-1.5s5.5.5 8 1.5M7 15l5-6 5 6"/></svg></div>
+          <h3>Medytacje</h3><p>Medytacje indywidualne i grupowe oraz nagrania przygotowane na wyjątkowe dni w kalendarzu chińskim.</p>
+        </a>
+        <a class="pillar" href="#zakres">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3h8M8 21h8M9 3c0 5 6 5 6 9s-6 4-6 9M15 3c0 5-6 5-6 9s6 4 6 9"/></svg></div>
+          <h3>Kapsuły Czasu</h3><p>Uwalnianie zamrożonych emocji z przeszłości, które wciąż wpływają na Twoje dzisiejsze życie.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap about solo">
+      <div>
+        <span class="eyebrow">O mnie</span>
+        <h2>Małgorzata Koryńska</h2>
+        <p>Od wielu lat moją największą pasją i życiowym powołaniem jest praca z drugim człowiekiem: towarzyszenie mu w odkrywaniu siebie, odzyskiwaniu wewnętrznej równowagi i odnajdywaniu drogi do życia, w którym jest więcej spokoju, bezpieczeństwa i spełnienia.</p>
+        <div class="actions"><a class="btn" href="#o-mnie">Poznaj mnie bliżej</a><a class="btn ghost" href="#opinie">Przeczytaj opinie</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O MNIE ============ -->
+<section class="view" id="v-o-mnie">
+  <div class="band">
+    <div class="wrap about">
+      <div class="portrait omnie"><img src="portret-omnie.jpg" alt="Małgorzata Koryńska"></div>
+      <div>
+        <span class="eyebrow">O mnie</span>
+        <h2>Małgorzata Koryńska</h2>
+        <p style="font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--gold);margin-top:-.4em">psycholożka · astrologia chińska · medytacje · Kapsuły Czasu</p>
+        <p>Od wielu lat moją największą pasją i życiowym powołaniem jest praca z drugim człowiekiem: towarzyszenie mu w odkrywaniu siebie, odzyskiwaniu wewnętrznej równowagi i odnajdywaniu drogi do życia, w którym jest więcej spokoju, bezpieczeństwa i spełnienia.</p>
+        <p>Dzięki spotkaniom online pracuję dziś z ludźmi z <b>trzech kontynentów</b>. Zaufanie moich klientów traktuję jako ogromną wartość i odpowiedzialność. <b>Wierzę, że każdy człowiek zasługuje na to, aby zostać wysłuchanym, zrozumianym i potraktowanym z szacunkiem.</b></p>
+        <p>Prywatnie jestem kobietą, dla której rodzina i moje dzieci są największą wartością. To właśnie miłość do nich, odpowiedzialność i bliskość przypominają mi każdego dnia, jak fundamentalne znaczenie w życiu człowieka mają poczucie bezpieczeństwa, akceptacja i możliwość bycia sobą.</p>
+        <h3 style="font-size:1.5rem;margin-top:28px">Moja droga</h3>
+        <p>Moja droga do psychologii nie była prosta. Między prawem a psychologią był przystanek: <b>refleksologia i medycyna ajurwedyjska</b>. To był czas, aby zwolnić i uporządkować myśli. I właśnie wtedy poczułam, że <b>moim powołaniem jest praca z człowiekiem</b>. Dlatego podjęłam decyzję o czterech latach studiów psychologicznych, które otworzyły mi drogę do pracy z drugim człowiekiem w nowej odsłonie.</p>
+        <h3 style="font-size:1.5rem;margin-top:28px">Fascynacja człowiekiem i jego potencjałem</h3>
+        <p>Drugim obszarem, który szczególnie mnie fascynuje, jest astrologia chińska: głęboka analiza potencjału człowieka. Najważniejsze jest dla mnie przełożenie tej wiedzy na praktyczne rozwiązania, które pomagają świadomie podejmować decyzje i budować życie w zgodzie ze sobą.</p>
+        <div class="actions"><a class="btn" href="#kontakt">Umów rozmowę</a><a class="btn ghost" href="#opinie">Przeczytaj opinie</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt quals">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:34px">
+        <span class="eyebrow">Wykształcenie i kwalifikacje</span>
+        <h2>Moje kwalifikacje</h2>
+      </div>
+      <div class="qual-grid">
+        <div class="qual">
+          <h3>Psychologia</h3>
+          <p><b>Wyższa Szkoła Biznesu, Wydział Nauk Społecznych</b>, kierunek i specjalność: <b>psychologia kliniczna i osobowości</b>.</p>
+          <p class="thesis">Praca magisterska: <i>„Poziom i struktura depresji a cechy osobowości w procesie terapeutycznym”</i></p>
+          <p class="thesis" style="margin-top:8px"><b>Dyplom z wyróżnieniem (2022)</b></p>
+        </div>
+        <div class="qual">
+          <h3>Prawo</h3>
+          <p><b>Wydział Prawa i Administracji Uniwersytetu Marii Curie-Skłodowskiej w Lublinie</b> (1999).</p>
+        </div>
+        <div class="qual wide">
+          <h3>Ciągły rozwój</h3>
+          <p>Stale kształcę się i uzupełniam swoją wiedzę poprzez kursy, webinary i szkolenia online z zakresu <b>psychologii i psychoterapii</b>.</p>
+          <p>Szkolenia stacjonarne w <b>Instytucie Psychoterapii Integratywnej w Krakowie</b>:</p>
+          <ul class="dash">
+            <li>Integratywna psychoterapia krótkoterminowa (73 godziny)</li>
+            <li>Integratywna systemowa psychoterapia zaburzeń lękowych i posttraumatycznych (48 godzin)</li>
+            <li>Integratywna systemowa psychoterapia zaburzeń depresyjnych (45 godzin)</li>
+          </ul>
+        </div>
+        <div class="qual wide">
+          <h3>Astrologia chińska</h3>
+          <div>
+            <div>
+              <ul class="dash">
+                <li><b>Qimen Destiny Masterclass 2026</b>, Show &amp; Tell Academy (15–18 czerwca 2026), certyfikat ukończenia</li>
+                <li><b>Sztuka wyboru daty</b>, Zeri Academy, Joey Yap (kwiecień – wrzesień 2026)</li>
+                <li><b>Kurs „Mapa życia – Sekret Jadeitowej Księżniczki”</b>, 3 moduły według metody Josepha Yu</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:30px">
+        <span class="eyebrow">Moja filozofia</span>
+        <h2>Prawdziwa zmiana zaczyna się od zrozumienia siebie</h2>
+      </div>
+      <div style="max-width:760px;margin:0 auto">
+        <p>Łączę wiedzę psychologiczną z fascynacją chińską astrologią. Kiedy poznajemy swoje emocje, mechanizmy, talenty i naturalne predyspozycje, możemy podejmować bardziej świadome decyzje i tworzyć zupełnie nową jakość życia.</p>
+        <p>Pomaganie innym jest dla mnie czymś znacznie więcej niż pracą. To moja pasja, moja droga i jedna z najważniejszych wartości, którymi kieruję się w życiu. Wierzę, że każdy człowiek nosi w sobie ogromny potencjał, czasem jedynie przykryty trudnymi doświadczeniami, lękiem lub przekonaniami, które nie pozwalają mu w pełni rozwinąć skrzydeł.</p>
+        <p><b>Moją misją jest pomagać ludziom odkrywać ten potencjał, odzyskiwać wewnętrzną siłę i budować życie, w którym mogą czuć się bezpieczni, kochani, spełnieni i szczęśliwi.</b></p>
+        <blockquote style="margin-top:34px">„Kiedy poznajesz siebie, rozumiesz swoją przeszłość. Kiedy uzdrawiasz to, co w Tobie zranione, odzyskujesz wolność. A kiedy odkrywasz swój potencjał, zaczynasz świadomie tworzyć swoją przyszłość”.<br><span style="font-family:var(--sans);font-style:normal;font-size:.9rem;color:var(--gold);letter-spacing:.1em">— Małgorzata Koryńska</span></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZAKRES ============ -->
+<section class="view" id="v-zakres">
+  <div class="band">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Zakres działania</span>
+        <h2>Jak pracuję</h2>
+        <p>Spotykamy się online. Każdą współpracę zaczynamy od rozmowy telefonicznej, podczas której wspólnie ustalamy, czego potrzebujesz i jaka forma pracy będzie dla Ciebie najlepsza.</p>
+      </div>
+
+      <div class="svc">
+        <div><div class="num">01</div><h3>Terapia</h3><img class="svc-img" src="terapia.jpg" alt="Dwie filiżanki herbaty i dzbanek z niebieskimi kwiatami"></div>
+        <div>
+          <p>W swojej pracy spotykam ludzi z różnymi historiami i doświadczeniami. Wspieram ich w rozumieniu własnych doświadczeń, odkrywaniu źródeł trudności, budowaniu zdrowych relacji i odzyskiwaniu poczucia własnej wartości.</p>
+          <ul>
+            <li><b>Trauma i trudne doświadczenia</b>: zrozumienie tego, co się wydarzyło, i odzyskanie poczucia bezpieczeństwa.</li>
+            <li><b>Depresja, lęki i emocjonalne zagubienie</b>: powrót do równowagi i kontaktu ze sobą.</li>
+            <li><b>Trudne relacje i kryzysy w związkach</b>: rozpoznawanie schematów, które się powtarzają i budowanie zdrowej bliskości.</li>
+            <li><b>Praca z wewnętrznym dzieckiem</b>: z tą częścią nas, która wciąż potrzebuje miłości, zrozumienia, akceptacji i bezpieczeństwa.</li>
+          </ul>
+          <h4 style="font-size:1.35rem;margin-top:26px">Dzieciństwo: początek naszej historii</h4>
+          <p>Wierzę, że wiele naszych dzisiejszych lęków, schematów relacyjnych, trudności w budowaniu bliskości czy poczucia własnej wartości ma swoje korzenie w najwcześniejszych doświadczeniach. Dlatego w mojej pracy tak ważne miejsce zajmuje dzieciństwo oraz historia emocjonalna, z którą wchodzimy w dorosłe życie.</p>
+          <p>Pomagam odkrywać potrzeby wewnętrznego dziecka, dostrzegać niezaspokojone emocje i budować w sobie przestrzeń, w której może poczuć się ważne, przyjęte i bezpieczne. <b>Kiedy zaczynamy rozumieć swoje dziecięce doświadczenia, możemy przestać nieświadomie odtwarzać dawne historie</b> i zacząć tworzyć zupełnie nowe, zdrowsze relacje, zarówno ze sobą, jak i z innymi ludźmi.</p>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div><div class="num">02</div><h3>Astrologia chińska</h3><img class="svc-img" src="astrologia.jpg" alt="Cesarzowa w złotych szatach i koronie w chińskim pałacu"></div>
+        <div>
+          <p>Astrologia chińska to dla mnie znacznie więcej niż poznawanie symboli. To niezwykła możliwość spojrzenia na człowieka z innej perspektywy: zrozumienia jego wewnętrznej konstrukcji, predyspozycji, talentów, naturalnych możliwości, wyzwań oraz potencjału rozwoju.</p>
+          <p>Analizując indywidualną mapę człowieka, poszukuję odpowiedzi na ważne pytania:</p>
+          <ul>
+            <li><b>Jakie wzorce</b> mogą ograniczać Twój rozwój?</li>
+            <li><b>Jakie działania, strategie i remedia</b> mogą wspierać Cię w osiąganiu harmonii, pomyślności i realizacji celów?</li>
+            <li><b>Jakie są Twoje naturalne talenty</b> i najmocniejsze strony?</li>
+            <li><b>W jakim kierunku</b> możesz rozwijać swój potencjał?</li>
+            <li><b>Jakie masz predyspozycje zawodowe</b> i możliwości budowania dobrobytu finansowego?</li>
+            <li><b>Jak funkcjonujesz w relacjach</b> i czego potrzebujesz, aby tworzyć szczęśliwe związki?</li>
+          </ul>
+          <p style="margin-top:18px">Ważne są wszystkie komponenty Twojego wykresu urodzeniowego, jednak <b>najważniejsze jest dla mnie przełożenie tej wiedzy na praktyczne rozwiązania</b>, które pomagają świadomie podejmować decyzje, wykorzystywać swoje możliwości i budować życie w zgodzie ze sobą.</p>
+          <p>Pracuję z <b>Qi Men Dun Jia</b> według metody <b>Josepha Yu</b>.</p>
+          <h4 style="font-size:1.35rem;margin-top:22px">Twój wykres Qi Men Dun Jia to opowieść o Twoim życiu</h4>
+          <p>Wykres każdej osoby jest jak zapis historii jej życia: pokazuje zarówno to, co ją wspiera, jak i to, co jest dla niej trudne.</p>
+          <p>Analiza wykresu nie jest wróżeniem ani przepowiadaniem przyszłości. To opowieść o tym, <b>co możesz zrobić w swoim życiu</b>, jakie masz fundamenty i zasoby, na których możesz się oprzeć.</p>
+          <p>Podczas analizy dobieram <b>remedia i strategie działania</b>, które pomagają zablokować to, co trudne, a wzmocnić to, co Cię wspiera, tak aby wykres stał się dla Ciebie drogowskazem w osiąganiu harmonii i realizacji Twoich celów.</p>
+          <div class="actions" style="margin-top:18px"><a class="btn" href="#kontakt">Zamów swój raport</a></div>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div><div class="num">03</div><h3>Medytacje</h3><img class="svc-img" src="medytacja-foto.jpg" alt="Kobieta medytująca w lesie z misą dźwiękową"></div>
+        <div>
+          <p>Medytacja uczy zatrzymania się i powrotu do siebie. Pomaga wyciszyć myśli, uspokoić ciało i usłyszeć to, co naprawdę ważne. To czas tylko dla Ciebie: chwila oddechu od codziennego pośpiechu, w której odzyskujesz spokój, równowagę i kontakt ze swoimi emocjami. Sprawdzi się także u osób, które nigdy wcześniej nie medytowały.</p>
+          <ul>
+            <li><b>Medytacje indywidualne</b>: praktyka dobrana do Twojej sytuacji i potrzeb.</li>
+            <li><b>Medytacje grupowe</b>: wspólne spotkania online.</li>
+            <li><b>Medytacje na wyjątkowe dni</b>: specjalnie nagrywane przeze mnie medytacje prowadzone na dni o szczególnej energii w kalendarzu chińskim: <b>Divine Light, Divine Blessing i Divine Force</b>. To dni, w których warto świadomie ustawić intencję i wzmocnić to, co chcesz przyciągnąć do swojego życia.</li>
+            <li><b>Nagrane medytacje</b>: kilka z nich znajdziesz w zakładce <a href="#medytacje">Medytacje</a>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div><div class="num">04</div><h3>Kapsuły Czasu</h3><img class="svc-img" src="kapsuly.jpg" alt="Zestaw do pracy Metodą Uwalniania Kapsuł Czasu: tablice i wahadło"></div>
+        <div>
+          <p>Pracuję <b>Metodą Uwalniania Kapsuł Czasu</b>, której autorką jest <b>Marta Małocha</b>. To metoda uwalniania się od wpływu trudnej przeszłości na poziomie energetyczno-informacyjnym.</p>
+          <h4 style="font-size:1.35rem;margin-top:22px">Czym są Kapsuły Czasu?</h4>
+          <p>Kapsuły Czasu to symboliczne pojemniki, w których zapisana jest <b>zamrożona część emocji z przeszłości</b>. Powstają wtedy, gdy przeżywamy bolesne wydarzenie i nie mogąc unieść bólu, blokujemy go. Część nas zatrzymuje się wtedy w tamtym momencie. Oderwany fragment świadomości wraz ze skondensowanym ładunkiem emocji zostaje w naszym polu energetycznym i trwa tam tak długo, aż kapsuła zostanie uwolniona.</p>
+          <p>Bardzo często w takich kapsułach „zatrzymane” są <b>dziecięce części nas</b>. Dlatego to, co przeżyliśmy jako dzieci, może latami wracać w dorosłym życiu.</p>
+          <h4 style="font-size:1.35rem;margin-top:22px">Jak kapsuły wpływają na nasze życie?</h4>
+          <ul>
+            <li><b>Przyćmiewają wewnętrzne światło</b>: pokazują obszary, w których nie czujemy bezwarunkowej miłości, radości i spokoju.</li>
+            <li><b>Wpływają na samopoczucie</b> i na to, jak się czujemy w swoim ciele.</li>
+            <li><b>Sprawiają, że pewne doświadczenia się powtarzają</b>: te same sytuacje, relacje i reakcje, choć bardzo chcemy je zmienić.</li>
+            <li><b>Wywołują reakcje, które wydają się „irracjonalne”</b>, bo tak naprawdę reaguje w nas zatrzymana część z przeszłości.</li>
+          </ul>
+          <h4 style="font-size:1.35rem;margin-top:22px">Co daje uwolnienie Kapsuł Czasu?</h4>
+          <ul>
+            <li>Odzyskanie pełnego postrzegania siebie i odpowiedzialności za swoje życie.</li>
+            <li>Uzdrowienie obszarów, które oceniamy negatywnie, i pierwotnych ran.</li>
+            <li>Uwolnienie od poczucia winy, wątpliwości i niskiej samooceny.</li>
+            <li>Rozwój zdrowego Ja i ponowne zestrojenie się z życiowym celem.</li>
+          </ul>
+          <p style="margin-top:18px;font-size:.92rem;color:var(--ink-soft)">Więcej o metodzie przeczytasz na stronie jej autorki: <a href="https://martamalocha.pl/sklep/kapsuly-czasu,149" target="_blank" rel="noopener">martamalocha.pl</a>.</p>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div><div class="num">05</div><h3>Warsztaty komunikacji Dogadani</h3><img class="svc-img" src="dogadani.jpg" alt="Prowadzące warsztaty Dogadani: Joanna Karmowska i Małgorzata Koryńska"></div>
+        <div>
+          <div class="duo-row">
+            <p>Razem z moją przyjaciółką <b>Joanną Karmowską</b> – trenerką i coachką – prowadzę warsztaty komunikacji w ramach programu <b>Dogadani</b>. Uczymy ludzi, jak rozmawiać ze sobą tak, by naprawdę się słyszeć i rozumieć, w rodzinie, w związku i w pracy.</p>
+          </div>
+          <h4 style="font-size:1.35rem;margin-top:26px">Dlaczego komunikacja?</h4>
+          <p>W mojej pracy widzę, że to właśnie <b>komunikacja jest najczęstszą przeszkodą w budowaniu bliskości i dobrych relacji</b> między ludźmi. Bardzo często nasze intencje są dobre, a mimo to sposób, w jaki mówimy, przekazuje coś zupełnie innego. Jest w nas wiele złości, napięcia i niezrozumienia, które przenikają do naszych słów.</p>
+          <p>Podczas indywidualnej pracy, gdy razem przyglądamy się temu, jak dana osoba się wyraża, wielokrotnie okazuje się, że <b>niełatwo jest uwolnić się od oceniania</b>. Równie trudno oddzielić prawdziwe fakty od tego, co sami za fakty uważamy, a co w rzeczywistości jest naszą interpretacją, i co potem staje się podstawą rozmowy. Właśnie tego uczymy na warsztatach Dogadani.</p>
+          <h4 style="font-size:1.35rem;margin-top:22px">W czym pomagamy?</h4>
+          <ul>
+            <li><b>Wyrażanie własnych potrzeb</b> i słuchanie innych z empatią.</li>
+            <li><b>Rozwiązywanie konfliktów</b> bez ranienia siebie nawzajem.</li>
+            <li><b>Spokojniejsze rozmowy</b>, nawet w trudnych sytuacjach.</li>
+            <li><b>Bliższe relacje</b> i lepsze rozumienie własnych emocji.</li>
+            <li><b>Stawianie granic</b>: odmawianie bez niszczenia relacji i przyjmowanie odmowy z większym spokojem.</li>
+          </ul>
+          <div class="fb-box">
+            <p><b>Warsztaty: jak mówić, żeby Cię słuchali.</b> W pracy delegujesz zadania, a i tak musisz poprawiać? W domu rozmowy kończą się kłótnią o obowiązki? Na warsztatach uczymy, jak to zmienić.</p>
+            <div class="actions" style="margin-top:14px">
+              <a class="btn" href="https://www.facebook.com/profile.php?id=61580371150092" target="_blank" rel="noopener">Dogadani na Facebooku</a>
+              <a class="btn ghost" href="https://www.facebook.com/reel/1858513794765984" target="_blank" rel="noopener">Obejrzyj nasze nagranie</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow">Krok po kroku</span><h2>Jak wygląda współpraca</h2></div>
+      <div class="steps">
+        <div class="step"><h4>Kontakt</h4><p>Wypełniasz formularz i krótko opisujesz, z czym przychodzisz.</p></div>
+        <div class="step"><h4>Rozmowa telefoniczna</h4><p>Zanim się spotkamy, rozmawiamy przez telefon i wybieramy najlepszą formę pracy.</p></div>
+        <div class="step"><h4>Spotkania online</h4><p>Pracujemy w Twoim tempie, z dowolnego miejsca.</p></div>
+        <div class="step"><h4>Plan na dalej</h4><p>Wychodzisz z konkretnymi krokami i praktykami na co dzień.</p></div>
+      </div>
+      <div class="actions" style="justify-content:center"><a class="btn" href="#kontakt">Napisz do mnie</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEDYTACJE ============ -->
+<section class="view" id="v-medytacje">
+  <div class="band">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Medytacje</span>
+        <h2>Chwila dla siebie</h2>
+        <p>Posłuchaj medytacji, które przygotowałam i nagrałam, albo spróbuj ćwiczenia oddechowego. Wybierz to, co dziś do Ciebie przemawia.</p>
+      </div>
+
+      <div class="video-card">
+        <div>
+          <span class="eyebrow">Próbka medytacji</span>
+          <h3>Medytacja szczęścia</h3>
+          <p>To próbka medytacji szczęścia, którą przygotowałam i nagrałam. Znajdź spokojne miejsce, załóż słuchawki i pozwól sobie przez chwilę po prostu być.</p>
+        </div>
+        <video controls preload="metadata" playsinline poster="poster.jpg" src="medytacja-szczescia.mp4">Twoja przeglądarka nie odtwarza nagrań wideo.</video>
+      </div>
+
+      <div class="video-card">
+        <div>
+          <span class="eyebrow">Medytacja Mądrości</span>
+          <h3>Uwolnienie traum z przeszłości</h3>
+          <p>Medytacja, która pomaga łagodnie przyjrzeć się trudnym doświadczeniom z przeszłości i uwolnić napięcie oraz emocje, które wciąż w Tobie zostały. To przejście od tego, co było, do tego, co jest teraz. Wybierz spokojny moment, w którym nikt Ci nie przeszkodzi, i pozwól sobie iść we własnym tempie.</p>
+        </div>
+        <video controls preload="metadata" playsinline poster="medytacja-traumy.jpg" src="medytacja-traumy.mp4" style="aspect-ratio:3/2">Twoja przeglądarka nie odtwarza nagrań wideo.</video>
+      </div>
+
+      <div class="video-card">
+        <div>
+          <span class="eyebrow">Medytacja prowadzona</span>
+          <h3>Otwieram się</h3>
+          <p>Medytacja otwierania się na miłość, bliskość i radość w relacjach z innymi. Pomaga poczuć, że możesz bezpiecznie przyjmować dobro, które przychodzi do Ciebie od ludzi i od życia.</p>
+        </div>
+        <video controls preload="metadata" playsinline poster="medytacja-otwieram-sie.jpg" src="medytacja-otwieram-sie.mp4" style="aspect-ratio:4/3">Twoja przeglądarka nie odtwarza nagrań wideo.</video>
+      </div>
+
+      <div class="breath">
+        <div>
+          <span class="eyebrow" style="color:#E7D6B2">Ćwiczenie oddechowe</span>
+          <h3>Oddech pełni</h3>
+          <p>Usiądź wygodnie i oddychaj razem z kulą światła: wdech, gdy rośnie, krótkie zatrzymanie, długi, spokojny wydech, gdy maleje. Wydłużony wydech uspokaja układ nerwowy.</p>
+          <div class="row" style="margin:18px 0">
+            <span style="font-size:.85rem;color:#CFC3D6">Czas:</span>
+            <button class="chip" data-min="3">3 min</button>
+            <button class="chip on" data-min="5">5 min</button>
+            <button class="chip" data-min="10">10 min</button>
+          </div>
+          <div class="row">
+            <button class="btn" id="breathBtn">Rozpocznij</button>
+            <span class="timer" id="breathTimer">5:00</span>
+            <button class="chip on" id="musicBtn" type="button" aria-pressed="true">♪ Muzyka: wł.</button>
+          </div>
+        </div>
+        <div class="orbwrap"><div class="orb" id="orb" role="button" tabindex="0" aria-label="Rozpocznij ćwiczenie oddechowe"><span id="orbTxt">kliknij tutaj</span></div></div>
+      </div>
+
+
+      <div class="special">
+        <div class="center" style="margin:70px auto 34px">
+          <span class="eyebrow">Medytacje na wyjątkowe dni</span>
+          <h2>Indywidualne medytacje<span class="h2-sub">Qi Men Dun Jia</span></h2>
+          <p class="power" style="max-width:640px;margin:0 auto 18px!important;text-align:center">Te potężne medytacje są ukierunkowane na indywidualną realizację Twoich marzeń i potrzeb.</p>
+          <p>W kalendarzu Qi Men Dun Jia są dni o wyjątkowej energii: Dni Boskiego Światła, Boskiej Siły i Boskiego Błogosławieństwa, nazywane Trzema Zwycięstwami. Gdy ustalimy, jaki jest Twój cel, nagram medytację specjalnie dla Ciebie, biorąc pod uwagę Twój osobisty czas, Twój wykres Qi Men i Twoje intencje.</p>
+        </div>
+
+        <h3 style="text-align:center;margin-bottom:22px">Jak wygląda współpraca</h3>
+        <div class="steps" style="margin-bottom:46px">
+          <div class="step"><h4>Rozmowa telefoniczna</h4><p>Poznajemy się, a Ty opowiadasz, co chcesz zmienić, wzmocnić lub otworzyć w swoim życiu.</p></div>
+          <div class="step"><h4>Intencja</h4><p>Razem nazywamy Twoją intencję jasno i konkretnie, tak by naprawdę wyrażała to, czego pragniesz.</p></div>
+          <div class="step"><h4>Przygotowanie medytacji</h4><p>Tworzę medytację dla Ciebie, dopasowaną do energii wybranego dnia i do Twojej intencji.</p></div>
+          <div class="step"><h4>Twoja praktyka</h4><p>Otrzymujesz nagranie i praktykujesz w wyznaczonym czasie, w swoim tempie, w spokojnym miejscu.</p></div>
+        </div>
+
+        <div class="days">
+          <article class="day">
+            <span class="eyebrow">Divine Light</span>
+            <h3>Indywidualna medytacja na Dni Boskiego Światła (Divine Light) Qi Men Dun Jia</h3>
+            <p>To czas, który sprzyja jasności, zrozumieniu i dostrzeganiu tego, co do tej pory było ukryte. To dzień uzdrowienia i ochrony, dobry, by puścić przeszłość i odzyskać wewnętrzne światło.</p>
+            <h4>Z czym pomaga:</h4>
+            <ul class="dash">
+              <li><b>lęki, niepokój i trudne emocje</b>: wsparcie w ich uwalnianiu</li>
+              <li><b>trudne doświadczenia z przeszłości</b>, które wciąż ciążą</li>
+              <li><b>czas choroby i powrotu do zdrowia</b>: wsparcie procesu zdrowienia</li>
+              <li><b>zła passa i poczucie pecha</b></li>
+              <li><b>egzaminy, nauka i rozwój osobisty</b>: jasność myślenia i nowe rozwiązania</li>
+            </ul>
+            <h4>Co daje ta medytacja:</h4>
+            <ul class="dash">
+              <li>jasność myśli i wyraźniejsze spojrzenie na własną sytuację</li>
+              <li>poczucie ochrony i bezpieczeństwa</li>
+              <li>uwolnienie tego, co ciągnie Cię w przeszłość</li>
+              <li>wzmocnienie intuicji, kreatywności i poczucia sensu</li>
+              <li>odwagę, by pokazać światu siebie i swoje talenty</li>
+            </ul>
+            <p class="power">To potężna medytacja, ukierunkowana na uzdrowienie, ochronę i uwolnienie Twoich lęków.</p>
+          </article>
+          <article class="day">
+            <span class="eyebrow">Divine Force</span>
+            <h3>Indywidualna medytacja na Dni Boskiej Siły (Divine Force) Qi Men Dun Jia</h3>
+            <p>To czas mocy, determinacji i przełamywania przeszkód. To dzień sprzyjający wszystkim sprawom związanym z pieniędzmi, pracą i karierą, w których potrzebujesz siły i przewagi.</p>
+            <h4>Z czym pomaga:</h4>
+            <ul class="dash">
+              <li><b>sprawy prawne i sądowe</b></li>
+              <li><b>negocjacje biznesowe</b>, umowy i transakcje</li>
+              <li><b>rozmowa o awans lub podwyżkę</b></li>
+              <li><b>sprzedaż i zamykanie ważnych kontraktów</b></li>
+              <li><b>sprawy finansowe i zawodowe</b>, rozwój kariery</li>
+            </ul>
+            <h4>Co daje ta medytacja:</h4>
+            <ul class="dash">
+              <li>uwolnienie tego, co Cię zatrzymuje i blokuje</li>
+              <li>wzmocnienie wewnętrznej siły i determinacji</li>
+              <li>gotowość do działania i podejmowania decyzji</li>
+              <li>odwagę i stanowczość w trudnych rozmowach</li>
+              <li>poczucie sprawczości i wpływu na własne życie</li>
+            </ul>
+            <p class="power">To potężna medytacja, ukierunkowana na uwolnienie przeszkód do realizacji Twoich celów.</p>
+          </article>
+          <article class="day">
+            <span class="eyebrow">Divine Blessing</span>
+            <h3>Indywidualna medytacja na Dni Boskiego Błogosławieństwa (Divine Blessing) Qi Men Dun Jia</h3>
+            <p>To czas łaski, ochrony i przyjmowania dobra. To dzień spełniania marzeń, w którym warto prosić o to, czego naprawdę pragniesz, i rozpoczynać nowe przedsięwzięcia.</p>
+            <h4>Z czym pomaga:</h4>
+            <ul class="dash">
+              <li><b>marzenia i życzenia</b>, które chcesz urzeczywistnić szybciej</li>
+              <li><b>prośby</b>: o wsparcie, zgodę, przysługę, pomoc innych ludzi</li>
+              <li><b>start nowego projektu</b>, firmy lub ważnego etapu w życiu</li>
+              <li><b>przekonanie, że na dobro trzeba zasłużyć</b></li>
+            </ul>
+            <h4>Co daje ta medytacja:</h4>
+            <ul class="dash">
+              <li>otwarcie na wsparcie, ochronę i dobro</li>
+              <li>zaufanie do życia i wewnętrzny spokój</li>
+              <li>wdzięczność i otwartość na obfitość</li>
+              <li>łatwiejsze przyjmowanie tego, co dla Ciebie przeznaczone</li>
+              <li>poczucie bezpieczeństwa i bycia wspieranym</li>
+            </ul>
+            <p class="power">To potężna medytacja, ukierunkowana na realizację Twoich marzeń i spełnienie Twoich próśb.</p>
+          </article>
+        </div>
+
+        <div class="extra">
+          <h4>Dodatkowe korzyści</h4>
+          <p>Każda z tych medytacji, jak każda regularna praktyka medytacyjna, wspiera także Twoje codzienne samopoczucie:</p>
+          <ul class="dash">
+            <li>wycisza i obniża poziom stresu, także w ciele</li>
+            <li>łagodzi napięcie, niepokój i obniżony nastrój</li>
+            <li>pomaga lepiej rozumieć i regulować własne emocje</li>
+            <li>poprawia ogólne poczucie dobrostanu i jakość życia</li>
+          </ul>
+        </div>
+        <div class="actions" style="justify-content:center;margin-top:34px"><a class="btn" href="#kontakt">Zamów swoją medytację</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CENNIK ============ -->
+<section class="view" id="v-cennik">
+  <div class="band">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Cennik</span>
+        <h2>Cennik</h2>
+        <p>Wszystkie spotkania odbywają się online. Każdą współpracę zaczynamy od rozmowy telefonicznej, podczas której ustalamy, jaka forma pracy będzie dla Ciebie najlepsza.</p>
+      </div>
+      <div class="prices">
+        <div class="price">
+          <h3>Terapia indywidualna</h3>
+          <div class="amount">250 zł</div>
+          <p class="unit">za sesję</p>
+          <p>Spotkanie online, w Twoim tempie i z uwagą skupioną na tym, czego dziś potrzebujesz.</p>
+        </div>
+        <div class="price">
+          <h3>Kapsuły Czasu</h3>
+          <div class="amount">250 zł</div>
+          <p class="unit">za sesję</p>
+          <p>Praca Metodą Uwalniania Kapsuł Czasu, z myślą o uwolnieniu wpływu trudnej przeszłości.</p>
+        </div>
+        <div class="price featured">
+          <h3>Raport z astrologii chińskiej</h3>
+          <div class="amount">999 zł</div>
+          <p class="unit">Qi Men Dun Jia</p>
+          <p>Indywidualna analiza Twojego wykresu z konkretnym planem działania i remediami.</p>
+        </div>
+        <div class="price">
+          <h3>Medytacja</h3>
+          <div class="amount small">ustalana indywidualnie</div>
+          <p class="unit">&nbsp;</p>
+          <p>Cena zależy od formy: medytacja grupowa lub nagranie przygotowane specjalnie dla Ciebie.</p>
+        </div>
+      </div>
+      <div class="actions" style="justify-content:center;margin-top:40px"><a class="btn" href="#kontakt">Umów rozmowę</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPINIE ============ -->
+<section class="view" id="v-opinie">
+  <div class="band">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Opinie</span>
+        <h2>Słowa osób, z którymi pracowałam</h2>
+      </div>
+      <div class="revgrid">
+        <div class="reviews" id="reviews"><div class="empty" id="revEmpty">Ładowanie opinii…</div></div>
+        <div class="card">
+          <h3>Podziel się swoją opinią</h3>
+          <form id="revForm" novalidate>
+            <div class="field"><label for="rName">Imię lub inicjały *</label><input id="rName" maxlength="60" required placeholder="np. Anna K."></div>
+            <div class="field"><label for="rSvc">Forma współpracy</label>
+              <select id="rSvc"><option value="">Wybierz…</option><option>Terapia</option><option>Astrologia chińska</option><option>Medytacje</option><option>Kapsuły Czasu</option><option>Inne</option></select></div>
+            <div class="field"><label>Ocena</label><div class="stars" id="rStars"></div></div>
+            <div class="field"><label for="rText">Twoja opinia *</label><textarea id="rText" maxlength="1500" required placeholder="Co dała Ci nasza współpraca?"></textarea></div>
+            <div class="field check"><input type="checkbox" id="rOk"><label for="rOk" style="margin:0">Wyrażam zgodę na publikację mojej opinii wraz z podanym imieniem lub inicjałami.</label></div>
+            <button class="btn" type="submit" id="rSend">Wyślij opinię</button>
+            <div class="note" id="rNote"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="view" id="v-kontakt">
+  <div class="band">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">Kontakt</span>
+        <h2>Porozmawiajmy</h2>
+        <p>Napisz, z czym przychodzisz, i zostaw numer telefonu. Zanim się spotkamy, zadzwonię do Ciebie: porozmawiamy o tym, czego potrzebujesz, i ustalimy termin spotkania online.</p>
+        <ul class="info-list">
+          <li><small>E-mail</small><span id="cEmail"></span></li>
+          <li><small>Telefon</small><span id="cPhone"></span></li>
+          <li><small>Spotkania</small><span id="cPlace"></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <form id="cForm" novalidate>
+          <div class="two">
+            <div class="field"><label for="cName">Imię i nazwisko *</label><input id="cName" maxlength="80" required></div>
+            <div class="field"><label for="cMail">E-mail *</label><input id="cMail" type="email" maxlength="120" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="cTel">Telefon *</label><input id="cTel" type="tel" maxlength="30"></div>
+            <div class="field"><label for="cTopic">Temat</label>
+              <select id="cTopic"><option>Terapia</option><option>Astrologia chińska</option><option>Medytacje</option><option>Kapsuły Czasu</option><option>Warsztaty Dogadani</option><option>Inne pytanie</option></select></div>
+          </div>
+          <div class="field"><label for="cMsg">Wiadomość *</label><textarea id="cMsg" maxlength="3000" required></textarea></div>
+          <div class="field check"><input type="checkbox" id="cOk"><label for="cOk" style="margin:0">Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość.</label></div>
+          <button class="btn" type="submit" id="cSend">Wyślij wiadomość</button>
+          <div class="note" id="cNote"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PANEL (tylko właścicielka) ============ -->
+<section class="view" id="v-panel">
+  <div class="band">
+    <div class="wrap">
+      <div id="panelLocked" class="empty">Ten panel jest dostępny tylko dla właścicielki strony.</div>
+      <div id="panelBody" hidden>
+        <div class="center" style="margin-bottom:34px">
+          <span class="eyebrow">Panel właścicielki</span>
+          <h2>Opinie i wiadomości</h2>
+          <p>Ten widok jest widoczny tylko dla Ciebie. Zatwierdzona opinia od razu pojawia się w zakładce Opinie.</p>
+        </div>
+        <div class="panel-sec">
+          <h3>Do zatwierdzenia <span class="badge" id="pendCount">0</span></h3>
+          <div id="pendList"></div>
+        </div>
+        <div class="panel-sec">
+          <h3>Dodaj opinię otrzymaną od klienta</h3>
+          <p style="color:var(--ink-soft);font-size:.92rem">Gdy ktoś przyśle opinię mailem, SMS-em lub powie ją osobiście, wpisz ją tutaj (za zgodą tej osoby). Zostanie opublikowana od razu.</p>
+          <form id="manForm" class="card" novalidate>
+            <div class="two">
+              <div class="field"><label for="mName">Imię lub inicjały *</label><input id="mName" maxlength="60"></div>
+              <div class="field"><label for="mSvc">Forma współpracy</label><select id="mSvc"><option value="">—</option><option>Terapia</option><option>Astrologia chińska</option><option>Medytacje</option><option>Kapsuły Czasu</option><option>Inne</option></select></div>
+            </div>
+            <div class="field"><label>Ocena</label><div class="stars" id="mStars"></div></div>
+            <div class="field"><label for="mText">Treść opinii *</label><textarea id="mText" maxlength="1500"></textarea></div>
+            <button class="btn" type="submit">Opublikuj opinię</button>
+            <div class="note" id="mNote"></div>
+          </form>
+        </div>
+        <div class="panel-sec">
+          <h3>Opublikowane opinie</h3>
+          <div id="pubList"></div>
+        </div>
+        <div class="panel-sec">
+          <h3>Wiadomości z formularza kontaktowego</h3>
+          <div id="msgList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Małgorzata Koryńska · Pełnia Życia</b><span class="ftel">Telefon: <a href="tel:+48609584568">609 584 568</a></span><span class="ftel" style="margin-top:4px">E-mail: <a href="mailto:malgorzatakorynska@gmail.com">malgorzatakorynska@gmail.com</a></span></div>
+    <small>© <span id="yr"></span> Małgorzata Koryńska Pełnia Życia</small>
+  </div>
+</footer>
+
+<script src="opinie.js"></script>
+<script>
+/* ===== Dane kontaktowe: uzupełnij ===== */
+const CONFIG = {
+  formspree: "",   // tu wpisz identyfikator formularza z Formspree, np. "xayzabcd"
+  email:  "malgorzatakorynska@gmail.com",
+  telefon:"609 584 568",
+  miejsce:"Online. Każde spotkanie poprzedza rozmowa telefoniczna."
+};
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+$("#yr").textContent = new Date().getFullYear();
+$("#cEmail").textContent = ""; { const m=document.createElement("a"); m.href="mailto:"+CONFIG.email; m.textContent=CONFIG.email; $("#cEmail").append(m); }
+$("#cPhone").textContent = ""; { const t=document.createElement("a"); t.href="tel:+48"+CONFIG.telefon.replace(/\s/g,""); t.textContent=CONFIG.telefon; $("#cPhone").append(t); }
+$("#cPlace").textContent = CONFIG.miejsce;
+
+/* ===== Nawigacja (zakładki) ===== */
+const VIEWS = ["start","o-mnie","zakres","medytacje","cennik","opinie","kontakt","panel"];
+function route(){
+  let v = (location.hash || "#start").slice(1);
+  if (!VIEWS.includes(v)) v = "start";
+  document.querySelectorAll("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
+  window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+}
+window.addEventListener("hashchange", route);
+route();
+
+
+
+/* ===== Rozwijane sekcje w Zakresie działania ===== */
+document.querySelectorAll("#v-zakres .svc").forEach(svc => {
+  if (svc.querySelector(".svc-img")) svc.classList.add("has-img");
+  const body = svc.children[1]; if (!body) return;
+  const kids = [...body.children]; if (kids.length < 2) return;
+  const more = el("div","svc-more");
+  kids.slice(1).forEach(k => more.append(k));
+  body.append(more);
+  const btn = el("button","svc-toggle","Czytaj więcej ↓"); btn.type = "button";
+  btn.setAttribute("aria-expanded","false");
+  btn.addEventListener("click", () => {
+    const open = svc.classList.toggle("open");
+    btn.textContent = open ? "Zwiń ↑" : "Czytaj więcej ↓";
+    btn.setAttribute("aria-expanded", open);
+    if (!open) svc.scrollIntoView({block:"start", behavior:"smooth"});
+  });
+  body.append(btn);
+});
+
+/* ===== Ćwiczenie oddechowe ===== */
+let bMin = 5, bRun = false, bEnd = 0, bTimers = [], bTick = null;
+const orb = $("#orb"), orbTxt = $("#orbTxt"), bBtn = $("#breathBtn"), bTimer = $("#breathTimer");
+const fmt = s => Math.floor(s/60) + ":" + String(Math.max(0,s%60)).padStart(2,"0");
+document.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => {
+  if (bRun) return;
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+  ch.classList.add("on"); bMin = +ch.dataset.min; bTimer.textContent = fmt(bMin*60);
+}));
+function phase(scale, txt, sec){
+  orb.style.transitionDuration = sec + "s"; orbTxt.style.transitionDuration = sec + "s";
+  orb.style.transform = "scale(" + scale + ")"; orbTxt.style.transform = "scale(" + (1/scale) + ")";
+  orbTxt.textContent = txt;
+}
+function cycle(){
+  if (!bRun) return;
+  phase(2, "wdech", 4); musicBreath("in", 4);
+  bTimers.push(setTimeout(() => { if (bRun) { orbTxt.textContent = "zatrzymaj"; musicBreath("hold", 2); } }, 4000));
+  bTimers.push(setTimeout(() => { if (bRun) { phase(1, "wydech", 6); musicBreath("out", 6); } }, 6000));
+  bTimers.push(setTimeout(cycle, 12000));
+}
+function stopBreath(done){
+  bRun = false; bTimers.forEach(clearTimeout); bTimers = []; clearInterval(bTick);
+  phase(1, done ? "dziękuję" : "kliknij tutaj", 2); bBtn.textContent = "Rozpocznij"; bTimer.textContent = fmt(bMin*60);
+  stopMusic();
+}
+function toggleBreath(){
+  if (bRun) return stopBreath(false);
+  bRun = true; bBtn.textContent = "Zatrzymaj"; bEnd = Date.now() + bMin*60000;
+  bTick = setInterval(() => { const left = Math.round((bEnd - Date.now())/1000); bTimer.textContent = fmt(left); if (left <= 0) stopBreath(true); }, 500);
+  if (musicOn) startMusic();
+  cycle();
+}
+bBtn.addEventListener("click", toggleBreath);
+orb.addEventListener("click", toggleBreath);
+orb.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleBreath(); } });
+
+/* Delikatna muzyka (generowana w przeglądarce), oddycha razem z ćwiczeniem */
+let actx = null, mOut = null, mNodes = [], mChime = null, musicOn = true, mLp = null, mAir = null, mBellIdx = 0;
+function startMusic(){
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    stopMusic(true);
+    const t = actx.currentTime;
+    mOut = actx.createGain(); mOut.gain.setValueAtTime(0, t); mOut.gain.linearRampToValueAtTime(0.5, t + 5);
+    mOut.connect(actx.destination);
+    // miękki pogłos z echa
+    const dl = actx.createDelay(2); dl.delayTime.value = 0.7; const fb = actx.createGain(); fb.gain.value = 0.3;
+    const dlg = actx.createGain(); dlg.gain.value = 0.5;
+    dl.connect(fb); fb.connect(dl); dl.connect(dlg); dlg.connect(mOut);
+    mOut._dl = dl;
+    // ciepłe tło: niskie, czyste tony (F – C – A)
+    mLp = actx.createBiquadFilter(); mLp.type = "lowpass"; mLp.frequency.value = 420; mLp.Q.value = 0.2; mLp.connect(mOut);
+    [87.31, 130.81, 174.61, 220.00].forEach((f, i) => {
+      const o = actx.createOscillator(); o.type = "sine"; o.frequency.value = f; o.detune.value = (i - 1.5) * 3;
+      const g = actx.createGain(); g.gain.value = [0.06, 0.04, 0.03, 0.018][i];
+      o.connect(g); g.connect(mLp); o.start(); mNodes.push(o);
+    });
+    // szum jak łagodny wiatr / oddech
+    const len = actx.sampleRate * 2, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+    let last = 0; for (let i = 0; i < len; i++){ const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+    const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const nf = actx.createBiquadFilter(); nf.type = "bandpass"; nf.frequency.value = 500; nf.Q.value = 0.6;
+    mAir = actx.createGain(); mAir.gain.value = 0.004;
+    src.connect(nf); nf.connect(mAir); mAir.connect(mOut); src.start(); mNodes.push(src);
+  } catch(e){}
+}
+function softBell(low){
+  if (!actx || !mOut) return;
+  const f = low ? [293.66, 329.63][mBellIdx % 2] : [392.00, 440.00, 523.25, 440.00][mBellIdx++ % 4], n = actx.currentTime, vol = low ? 0.8 : 1;
+  [[1, 1, 7], [2.0, 0.12, 4], [3.0, 0.04, 2.5]].forEach(([mul, amp, dec]) => {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine"; o.frequency.value = f * mul;
+    g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(0.03 * amp * vol, n + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.00001, n + dec);
+    o.connect(g); g.connect(mOut); if (mOut._dl) g.connect(mOut._dl); o.start(n); o.stop(n + dec + 0.1);
+  });
+}
+function musicBreath(kind, sec){
+  if (!actx || !mOut || !mLp || !mAir) return;
+  const n = actx.currentTime;
+  const cut = kind === "in" ? 950 : kind === "hold" ? 950 : 420;
+  const air = kind === "in" ? 0.035 : kind === "hold" ? 0.012 : 0.022;
+  try {
+    mLp.frequency.cancelScheduledValues(n); mLp.frequency.setValueAtTime(mLp.frequency.value, n); mLp.frequency.linearRampToValueAtTime(cut, n + sec);
+    mAir.gain.cancelScheduledValues(n); mAir.gain.setValueAtTime(mAir.gain.value, n); mAir.gain.linearRampToValueAtTime(air, n + sec * 0.6);
+    if (kind === "out") mAir.gain.linearRampToValueAtTime(0.004, n + sec);
+  } catch(e){}
+  if (kind === "in") softBell(false);
+  if (kind === "out") softBell(true);
+}
+function stopMusic(now){
+  clearTimeout(mChime); mChime = null;
+  if (!actx || !mOut) return;
+  const out = mOut, nodes = mNodes; mOut = null; mNodes = []; mLp = null; mAir = null;
+  const t = actx.currentTime, fade = now ? 0.1 : 3;
+  try { out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(0, t + fade); } catch(e){}
+  setTimeout(() => { nodes.forEach(n => { try { n.stop(); } catch(e){} }); try { out.disconnect(); } catch(e){} }, fade * 1000 + 200);
+}
+const musicBtn = $("#musicBtn");
+musicBtn.addEventListener("click", () => {
+  musicOn = !musicOn;
+  musicBtn.classList.toggle("on", musicOn); musicBtn.setAttribute("aria-pressed", musicOn);
+  musicBtn.textContent = musicOn ? "♪ Muzyka: wł." : "♪ Muzyka: wył.";
+  if (bRun){ if (musicOn){ startMusic(); musicBreath("in", 2); } else stopMusic(); }
+});
+
+/* ===== Gwiazdki ===== */
+function stars(box){
+  let val = 5;
+  const draw = () => [...box.children].forEach((b,i) => b.classList.toggle("on", i < val));
+  for (let i = 1; i <= 5; i++){
+    const b = el("button", null, "★"); b.type = "button"; b.setAttribute("aria-label", i + " na 5");
+    b.addEventListener("click", () => { val = i; draw(); }); box.append(b);
+  }
+  draw();
+  return { get: () => val, reset: () => { val = 5; draw(); } };
+}
+const rStars = stars($("#rStars")), mStars = stars($("#mStars"));
+const starStr = n => "★".repeat(n) + "☆".repeat(5-n);
+const dateStr = t => { try { return new Date(t).toLocaleDateString("pl-PL", {day:"numeric", month:"long", year:"numeric"}); } catch { return ""; } };
+function note(id, kind, txt){ const n = $(id); n.className = "note show " + kind; n.textContent = txt; }
+
+/* ===== Dane (opinie, wiadomości) ===== */
+let db = null, user = null, uid = null, owner = false;
+async function sendForm(data){
+  if (!CONFIG.formspree) throw new Error("brak formularza");
+  const res = await fetch("https://formspree.io/f/" + CONFIG.formspree, {
+    method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error("błąd wysyłki");
+}
+const fallbackMsg = () => "Nie udało się wysłać przez formularz. Napisz proszę bezpośrednio: " + CONFIG.email;
+
+/* Opinie dodane na stałe (otrzymane od klientów) */
+const STALE_OPINIE = window.OPINIE || [];
+
+function shortText(t, n){
+  const re = /(?:[.!?…](?:\s*[\p{Extended_Pictographic}️‍]+)?|[\p{Extended_Pictographic}️‍]+)(?=\s+[\p{Lu}„"])/gu;
+  let m, k = 0;
+  while ((m = re.exec(t))){ k++; if (k === n) return t.slice(0, m.index + m[0].length); }
+  return null;
+}
+function reviewCard(r){
+  const c = el("article","review");
+  const full = String(r.tresc || "");
+  const short = shortText(full, 4);
+  const txt = el("div","txt", short || full);
+  c.append(txt);
+  if (short){
+    const more = el("button","more","Czytaj dalej");
+    more.type = "button";
+    let open = false;
+    more.addEventListener("click", () => {
+      open = !open;
+      txt.textContent = open ? full : short;
+      more.textContent = open ? "Zwiń" : "Czytaj dalej";
+      if (!open) c.scrollIntoView({block:"nearest", behavior:"smooth"});
+    });
+    c.append(more);
+  }
+  const who = el("div","who"); who.append(el("b", null, String(r.imie || "")));
+  if (r.usluga) who.append(document.createTextNode(" · " + r.usluga));
+  if (r.ocena){ who.append(document.createElement("br")); who.append(el("span","st", starStr(Math.min(5, Math.max(1, +r.ocena))))); }
+  c.append(who);
+  return c;
+}
+function renderReviews(docs){
+  const box = $("#reviews"); box.textContent = "";
+  const all = [...docs.map(d => d.data() || {}), ...STALE_OPINIE];
+  if (!all.length){ box.append(el("div","empty","Tu wkrótce pojawią się pierwsze opinie.")); return; }
+  all.forEach(r => box.append(reviewCard(r)));
+}
+renderReviews([]);
+
+async function init(){
+  const use = window.claude && window.claude.use;
+  if (!use) return;
+  try { [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]); } catch(e){}
+  if (user){
+    try { owner = !!(await user.isOwner()); } catch(e){}
+    try { uid = await user.id(); } catch(e){}
+  }
+  if (!db) return;
+
+  // Opublikowane opinie
+  const t = setTimeout(() => {}, 10000);
+  db.collection("opinie").orderBy("data","desc").onSnapshot(snap => {
+    if (!snap.metadata.fromCache) clearTimeout(t);
+    renderReviews(snap.docs);
+    if (owner) renderPublished(snap.docs);
+  }, () => { clearTimeout(t); renderReviews([]); });
+
+  if (owner) initPanel();
+}
+
+/* Formularz opinii */
+$("#revForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const imie = $("#rName").value.trim(), tresc = $("#rText").value.trim();
+  if (!imie || !tresc) return note("#rNote","err","Uzupełnij proszę imię i treść opinii.");
+  if (!$("#rOk").checked) return note("#rNote","err","Zaznacz proszę zgodę na publikację opinii.");
+  const btn = $("#rSend"); btn.disabled = true;
+  try {
+    await sendForm({ _subject: "Nowa opinia ze strony: " + imie, rodzaj: "Opinia", imie, forma_wspolpracy: $("#rSvc").value, ocena: rStars.get() + "/5", tresc, zgoda_na_publikacje: "tak" });
+    note("#rNote","ok","Dziękuję! Twoja opinia trafiła do mnie.");
+    e.target.reset(); rStars.reset();
+  } catch(err){ note("#rNote","err", fallbackMsg()); }
+  btn.disabled = false;
+});
+
+/* Formularz kontaktowy */
+$("#cForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const imie = $("#cName").value.trim(), email = $("#cMail").value.trim(), tresc = $("#cMsg").value.trim();
+  if (!imie || !email || !tresc || !$("#cTel").value.trim()) return note("#cNote","err","Uzupełnij proszę imię, e-mail, telefon i wiadomość.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return note("#cNote","err","Sprawdź proszę adres e-mail.");
+  if (!$("#cOk").checked) return note("#cNote","err","Zaznacz proszę zgodę na przetwarzanie danych.");
+  const btn = $("#cSend"); btn.disabled = true;
+  try {
+    await sendForm({ _subject: "Wiadomość ze strony: " + imie, rodzaj: "Kontakt", imie, email, _replyto: email, telefon: $("#cTel").value.trim(), temat: $("#cTopic").value, tresc });
+    note("#cNote","ok","Dziękuję za wiadomość! Zadzwonię do Ciebie, żeby porozmawiać, zanim się spotkamy.");
+    e.target.reset();
+  } catch(err){ note("#cNote","err", fallbackMsg()); }
+  btn.disabled = false;
+});
+
+/* ===== Panel właścicielki ===== */
+function initPanel(){
+  $("#panelLink").hidden = false; $("#panelLocked").hidden = true; $("#panelBody").hidden = false;
+
+  db.collection("zgloszenia").orderBy("data","desc").onSnapshot(snap => {
+    const box = $("#pendList"); box.textContent = "";
+    $("#pendCount").textContent = snap.size;
+    const badge = $("#pendingBadge"); badge.textContent = snap.size; badge.hidden = snap.size === 0;
+    if (snap.empty){ box.append(el("div","empty","Brak nowych opinii do zatwierdzenia.")); return; }
+    snap.docs.forEach(d => {
+      const r = d.data() || {};
+      const it = el("div","pitem");
+      const h = el("div","head"); const left = el("span"); left.append(el("b", null, String(r.imie || "")));
+      left.append(document.createTextNode((r.usluga ? " · " + r.usluga : "") + " · " + starStr(+r.ocena || 5)));
+      h.append(left, el("span", null, dateStr(r.data)));
+      const btns = el("div","btns");
+      const ok = el("button","btn small ok","Zatwierdź i opublikuj"), no = el("button","btn small bad","Odrzuć");
+      ok.onclick = async () => {
+        ok.disabled = no.disabled = true;
+        try {
+          await db.collection("opinie").add({ imie: String(r.imie||""), tresc: String(r.tresc||""), usluga: String(r.usluga||""), ocena: +r.ocena || 5, data: Date.now() });
+          await db.doc("zgloszenia/" + d.id).delete();
+        } catch(e){ ok.disabled = no.disabled = false; ok.textContent = "Spróbuj ponownie"; }
+      };
+      no.onclick = async () => { no.disabled = ok.disabled = true; try { await db.doc("zgloszenia/" + d.id).delete(); } catch(e){ no.disabled = ok.disabled = false; } };
+      btns.append(ok, no);
+      it.append(h, el("div","body", String(r.tresc || "")), btns); box.append(it);
+    });
+  }, () => {});
+
+  db.collection("wiadomosci").orderBy("ostatnia","desc").onSnapshot(snap => {
+    const box = $("#msgList"); box.textContent = "";
+    const all = [];
+    snap.docs.forEach(d => ((d.data() || {}).lista || []).forEach((m, i) => all.push({ m, docId: d.id, i })));
+    all.sort((a,b) => (b.m.data||0) - (a.m.data||0));
+    if (!all.length){ box.append(el("div","empty","Brak wiadomości.")); return; }
+    all.forEach(({m, docId, i}) => {
+      const it = el("div","pitem");
+      const h = el("div","head"); const left = el("span"); left.append(el("b", null, String(m.imie||"")));
+      left.append(document.createTextNode(" · " + (m.temat||"") + " · " + (m.email||"") + (m.telefon ? " · " + m.telefon : "")));
+      h.append(left, el("span", null, dateStr(m.data)));
+      const del = el("button","btn small bad","Usuń wiadomość");
+      del.onclick = async () => {
+        del.disabled = true;
+        try {
+          const ref = db.doc("wiadomosci/" + docId); const s = await ref.get();
+          const lista = ((s.exists && s.data().lista) || []).filter(x => !(x.data === m.data && x.tresc === m.tresc));
+          if (lista.length) await ref.set({ lista, ostatnia: (s.data().ostatnia || Date.now()) }); else await ref.delete();
+        } catch(e){ del.disabled = false; }
+      };
+      const btns = el("div","btns"); btns.append(del);
+      it.append(h, el("div","body", String(m.tresc||"")), btns); box.append(it);
+    });
+  }, () => {});
+
+  $("#manForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const imie = $("#mName").value.trim(), tresc = $("#mText").value.trim();
+    if (!imie || !tresc) return note("#mNote","err","Uzupełnij imię i treść opinii.");
+    try {
+      await db.collection("opinie").add({ imie, tresc, usluga: $("#mSvc").value, ocena: mStars.get(), data: Date.now() });
+      note("#mNote","ok","Opinia została opublikowana."); e.target.reset(); mStars.reset();
+    } catch(err){ note("#mNote","err","Nie udało się zapisać opinii. Spróbuj ponownie."); }
+  });
+}
+
+function renderPublished(docs){
+  const box = $("#pubList"); box.textContent = "";
+  if (!docs.length){ box.append(el("div","empty","Brak opublikowanych opinii.")); return; }
+  docs.forEach(d => {
+    const r = d.data() || {};
+    const it = el("div","pitem");
+    const h = el("div","head"); h.append(el("b", null, String(r.imie||"")), el("span", null, dateStr(r.data)));
+    const del = el("button","btn small bad","Usuń ze strony");
+    del.onclick = async () => { del.disabled = true; try { await db.doc("opinie/" + d.id).delete(); } catch(e){ del.disabled = false; } };
+    const btns = el("div","btns"); btns.append(del);
+    it.append(h, el("div","body", String(r.tresc||"")), btns); box.append(it);
+  });
+}
+
+</script>
+</body>
+</html>
